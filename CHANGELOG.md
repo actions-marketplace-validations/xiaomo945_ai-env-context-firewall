@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 (2026-12-26)
+- Added lazy `onLanguage` (`dotenv`, `properties`, `json`, `jsonc`, `markdown`) + active/opened file auto-scan fallback for standalone `.env`/`.cursorrules`/`mcp.json` opens.
+- Upgraded Status Bar click action to open a 1-click Remediation & Redaction QuickPick (`Harden .cursorignore`, `Preview Redaction`, `$9 Pass`, `Copy Manager Expense Note`) whenever findings exist.
+
 ## 1.0.2 (2026-12-26)
 - Migrated Creem checkout key-claim endpoint from `*.workers.dev` to branded custom domain `https://slopsquat-api.tryouraitools.com/claim` (`workers_dev` preserved upstream for full backward compatibility).
 

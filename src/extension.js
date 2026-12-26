@@ -18,7 +18,9 @@ const {
   hardenIgnoreFiles,
   isProCacheValid,
   redactSecretsInText,
+  scanFileContent,
   scanWorkspace,
+  summarizeAudit,
 } = require('./firewall');
 
 const PRO_CACHE_SECRET_KEY = 'aiEnvFirewall.proCacheJson';
@@ -273,46 +275,110 @@ function activate(context) {
   const runRefresh = async ({ interactive = false } = {}) => {
     const root = getPrimaryRoot();
     const proSession = await getActiveProSession(context);
-    if (!root) {
-      statusBar.text = '$(shield) Env Firewall: No Folder';
+    let audit = root ? scanWorkspace(root) : null;
+
+    if (!audit || audit.scannedFiles.length === 0) {
+      const doc = vscode.window.activeTextEditor?.document;
+      if (doc && doc.uri?.scheme === 'file') {
+        const rel = root ? path.relative(root, doc.uri.fsPath) : path.basename(doc.uri.fsPath);
+        if (classifyFirewallFile(rel)) {
+          const singleFindings = scanFileContent(rel, doc.getText(), doc.uri.fsPath);
+          audit = summarizeAudit([rel], singleFindings);
+        }
+      }
+    }
+
+    if (!audit) {
+      statusBar.text = '$(shield) Env Firewall: Ready';
+      statusBar.tooltip = 'Open an AI/env workspace or file (.env, .cursorrules, mcp.json) to scan locally';
       treeProvider.refresh(null, Boolean(proSession));
+      if (interactive) {
+        vscode.window.showInformationMessage('Open a folder or .env / .cursorrules / mcp.json file to run AI Env Firewall.');
+      }
       return null;
     }
 
-    const audit = scanWorkspace(root);
     updateDiagnostics(diagnostics, audit);
     treeProvider.refresh(audit, Boolean(proSession));
 
-    const { criticalCount, highCount } = audit.metrics;
+    const { criticalCount, highCount, warnCount } = audit.metrics;
+    const total = criticalCount + highCount + warnCount;
     if (criticalCount > 0) {
-      statusBar.text = `$(shield) Env Firewall: ${criticalCount} CRITICAL`;
-      statusBar.tooltip = 'Click to inspect exposed secrets, missing .cursorignore, or poisoned AI rules';
-      if (!criticalAlertShown || interactive) {
-        criticalAlertShown = true;
-        const action = await vscode.window.showWarningMessage(
-          `AI Env Firewall caught ${criticalCount} CRITICAL exposure/injection risk(s) in AI context files.`,
-          'Harden .cursorignore (Free)',
-          'Auto-Redact ($9 Pass)',
-        );
-        if (action === 'Harden .cursorignore (Free)') {
-          await vscode.commands.executeCommand('aiEnvFirewall.hardenIgnoreFiles');
-        } else if (action === 'Auto-Redact ($9 Pass)') {
-          await vscode.commands.executeCommand('aiEnvFirewall.redactSecrets');
-        }
-      }
+      statusBar.text = `$(warning) Env Firewall: ${criticalCount} CRITICAL (Fix)`;
+      statusBar.tooltip = 'Click to preview remediation, harden .cursorignore, or auto-redact secrets';
     } else if (highCount > 0) {
-      statusBar.text = `$(shield) Env Firewall: ${highCount} High`;
-      statusBar.tooltip = 'AI Env Firewall detected missing ignore patterns or unpinned MCP configs';
-      if (interactive) {
-        vscode.window.showInformationMessage(`AI Env Firewall: 0 CRITICAL, ${highCount} HIGH finding(s).`);
-      }
+      statusBar.text = `$(warning) Env Firewall: ${highCount} High (Fix)`;
+      statusBar.tooltip = 'Click to harden .cursorignore & .claudeignore or export SARIF';
+    } else if (warnCount > 0) {
+      statusBar.text = `$(shield) Env Firewall: ${warnCount} Notice (Harden)`;
+      statusBar.tooltip = 'Click to create baseline .cursorignore & .claudeignore rules (Free)';
     } else {
       statusBar.text = '$(shield) Env Firewall: Protected';
       statusBar.tooltip = `Scanned ${audit.scannedFiles.length} AI context & env file(s) locally`;
-      if (interactive) {
+    }
+
+    if (interactive) {
+      if (total === 0) {
         vscode.window.showInformationMessage(`AI Env Firewall: Clean (${audit.scannedFiles.length} file(s) checked locally).`);
+        await maybePromptForReview(context);
+      } else {
+        const pick = await vscode.window.showQuickPick(
+          [
+            {
+              label: `$(eye) Preview Security Audit & Remediation Steps (${total} finding${total === 1 ? '' : 's'})`,
+              description: 'Zero-upload local markdown preview (secrets masked by SHA-256)',
+              action: 'preview',
+            },
+            {
+              label: '$(shield) Harden .cursorignore & .claudeignore (Free 1-Click)',
+              description: 'Block .env, *.pem, *.key, id_rsa* from AI context',
+              action: 'harden',
+            },
+            {
+              label: '$(wand) Auto-Redact Exposed Context Secrets ($9 Pass / Pro)',
+              description: 'Replace live keys in AI rules/MCP files with ${REDACTED_*}',
+              action: 'redact',
+            },
+            {
+              label: '$(file-code) Export SARIF 2.1.0 & Team PR Audit ($9 Pass / Pro)',
+              description: 'GitHub Code Scanning + PR sign-off markdown',
+              action: 'export',
+            },
+            {
+              label: '$(key) Unlock $9 Starter Pass / $19/mo / $49/yr (or Enter ch_... Key)',
+              description: 'Instant Creem VAT/PDF receipt, slopsquat-api.tryouraitools.com/claim',
+              action: 'upgrade',
+            },
+            {
+              label: '$(note) Copy 60s Manager Expense Note',
+              description: 'Company card reimbursement wording + Creem VAT invoice info',
+              action: 'expense',
+            },
+          ],
+          {
+            placeHolder: `AI Env Firewall: ${criticalCount} CRIT, ${highCount} HIGH, ${warnCount} WARN - Choose action`,
+          },
+        );
+        if (!pick) return audit;
+        if (pick.action === 'preview') {
+          const doc = await vscode.workspace.openTextDocument({
+            language: 'markdown',
+            content: buildMarkdownPrReport(audit),
+          });
+          await vscode.window.showTextDocument(doc, { preview: true });
+        } else if (pick.action === 'harden') {
+          await vscode.commands.executeCommand('aiEnvFirewall.hardenIgnoreFiles');
+        } else if (pick.action === 'redact') {
+          await vscode.commands.executeCommand('aiEnvFirewall.redactSecrets');
+        } else if (pick.action === 'export') {
+          await vscode.commands.executeCommand('aiEnvFirewall.exportSarifReport');
+        } else if (pick.action === 'upgrade') {
+          await openUpgradePicker();
+        } else if (pick.action === 'expense') {
+          await vscode.commands.executeCommand('aiEnvFirewall.copyExpenseNote');
+        }
+        await maybePromptForReview(context);
       }
-      await maybePromptForReview(context);
     }
 
     return audit;
@@ -434,9 +500,26 @@ function activate(context) {
       vscode.window.showInformationMessage('Copied Manager Expense Note + Creem PDF/VAT receipt wording to clipboard.');
     }),
     vscode.workspace.onDidSaveTextDocument((doc) => {
+      if (!doc || !doc.uri || doc.uri.scheme !== 'file') return;
       const root = getPrimaryRoot();
-      if (!root || !doc || !doc.uri || doc.uri.scheme !== 'file') return;
-      const rel = path.relative(root, doc.uri.fsPath);
+      const rel = root ? path.relative(root, doc.uri.fsPath) : path.basename(doc.uri.fsPath);
+      if (classifyFirewallFile(rel)) {
+        runRefresh({ interactive: false });
+      }
+    }),
+    vscode.workspace.onDidOpenTextDocument((doc) => {
+      if (!doc || !doc.uri || doc.uri.scheme !== 'file') return;
+      const root = getPrimaryRoot();
+      const rel = root ? path.relative(root, doc.uri.fsPath) : path.basename(doc.uri.fsPath);
+      if (classifyFirewallFile(rel)) {
+        runRefresh({ interactive: false });
+      }
+    }),
+    vscode.window.onDidChangeActiveTextEditor((editor) => {
+      const doc = editor?.document;
+      if (!doc || !doc.uri || doc.uri.scheme !== 'file') return;
+      const root = getPrimaryRoot();
+      const rel = root ? path.relative(root, doc.uri.fsPath) : path.basename(doc.uri.fsPath);
       if (classifyFirewallFile(rel)) {
         runRefresh({ interactive: false });
       }
