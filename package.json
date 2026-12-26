@@ -1,0 +1,103 @@
+{
+  "name": "ai-env-context-firewall",
+  "displayName": "AI Env & Context Firewall (.cursorignore / .env Guard)",
+  "description": "Free real-time security firewall for Cursor, Windsurf, Claude Code & VS Code: blocks .env secret leaks, hardens .cursorignore/.claudeignore, and catches poisoned .cursorrules prompt injections.",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/ai-env-context-firewall.git"
+  },
+  "homepage": "https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=openvsx&utm_medium=ext&utm_campaign=exp014_env_firewall",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "dotenv",
+    "env-security",
+    "cursorignore",
+    "windsurf",
+    "claude-code",
+    "secret-scanner",
+    "prompt-injection",
+    "ai-security",
+    "mcp-security",
+    "api-key-guard"
+  ],
+  "activationEvents": [
+    "onCommand:aiEnvFirewall.scanWorkspace",
+    "onCommand:aiEnvFirewall.hardenIgnoreFiles",
+    "onCommand:aiEnvFirewall.redactSecrets",
+    "onCommand:aiEnvFirewall.exportSarifReport",
+    "onCommand:aiEnvFirewall.activateKey",
+    "onCommand:aiEnvFirewall.openUpgrade",
+    "onCommand:aiEnvFirewall.copyExpenseNote",
+    "onView:aiEnvFirewallView",
+    "workspaceContains:**/.env*",
+    "workspaceContains:**/.cursorrules",
+    "workspaceContains:**/CLAUDE.md",
+    "workspaceContains:**/AGENTS.md",
+    "workspaceContains:**/.mcp.json",
+    "workspaceContains:**/mcp.json"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test tests/firewall.test.mjs",
+    "package": "node scripts/build-vsix.mjs"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ai-env-context-firewall",
+          "title": "AI Env Firewall",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ai-env-context-firewall": [
+        {
+          "id": "aiEnvFirewallView",
+          "name": "Context Firewall & Secret Guard"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aiEnvFirewall.scanWorkspace",
+        "title": "AI Env Firewall: Scan Secrets, .cursorignore & Rules (Free Local)"
+      },
+      {
+        "command": "aiEnvFirewall.hardenIgnoreFiles",
+        "title": "AI Env Firewall: Harden .cursorignore & .claudeignore (Free 1-Click)"
+      },
+      {
+        "command": "aiEnvFirewall.redactSecrets",
+        "title": "AI Env Firewall: Auto-Redact Exposed Context Secrets ($9 Pass / Pro)"
+      },
+      {
+        "command": "aiEnvFirewall.exportSarifReport",
+        "title": "AI Env Firewall: Export SARIF 2.1.0 & Team PR Audit ($9 Pass / Pro)"
+      },
+      {
+        "command": "aiEnvFirewall.activateKey",
+        "title": "AI Env Firewall: Activate Pro Key or Creem Checkout ID"
+      },
+      {
+        "command": "aiEnvFirewall.openUpgrade",
+        "title": "AI Env Firewall: Unlock $9 Starter Pass, $19/mo or $49/yr"
+      },
+      {
+        "command": "aiEnvFirewall.copyExpenseNote",
+        "title": "AI Env Firewall: Copy Manager Expense Note (Company Card / VAT Receipt)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+name: 'AI Env & Context Firewall'
+description: 'Block .env secret leaks, missing .cursorignore rules & poisoned .cursorrules prompt injections.'
+author: 'Flying Hippo Studio'
+branding:
+  icon: 'shield'
+  color: 'orange'
+inputs:
+  target-dir:
+    description: 'Directory to scan for .env*, .cursorignore, .claudeignore, .cursorrules, and mcp.json files'
+    required: false
+    default: '.'
+  sarif-output:
+    description: 'Optional relative output path for SARIF 2.1.0 report (e.g. .ai-env-firewall/report.sarif.json)'
+    required: false
+    default: ''
+  fail-on-critical:
+    description: 'Fail CI step when CRITICAL secret leaks or prompt injections are detected (true/false)'
+    required: false
+    default: 'false'
+outputs:
+  files_scanned:
+    description: 'Number of firewall target files scanned'
+    value: ${{ steps.firewall.outputs.files_scanned }}
+  critical_count:
+    description: 'Count of CRITICAL findings'
+    value: ${{ steps.firewall.outputs.critical_count }}
+  high_count:
+    description: 'Count of HIGH findings'
+    value: ${{ steps.firewall.outputs.high_count }}
+  warn_count:
+    description: 'Count of WARN findings'
+    value: ${{ steps.firewall.outputs.warn_count }}
+  sarif_path:
+    description: 'Relative path to generated SARIF report (if sarif-output was provided)'
+    value: ${{ steps.firewall.outputs.sarif_path }}
+runs:
+  using: 'composite'
+  steps:
+    - id: firewall
+      name: Run AI Env & Context Firewall
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_TARGET_DIR: ${{ inputs.target-dir }}
+        INPUT_SARIF_OUTPUT: ${{ inputs.sarif-output }}
+        INPUT_FAIL_ON_CRITICAL: ${{ inputs.fail-on-critical }}
+      run: |
+        ARGS=(--dir "$INPUT_TARGET_DIR")
+        if [ -n "$INPUT_SARIF_OUTPUT" ]; then
+          ARGS+=(--sarif "$INPUT_SARIF_OUTPUT")
+        fi
+        if [ "$INPUT_FAIL_ON_CRITICAL" = "true" ]; then
+          ARGS+=(--fail-on-critical)
+        fi
+        node "$ACTION_PATH/src/cli.js" "${ARGS[@]}"
