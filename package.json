@@ -2,7 +2,7 @@
   "name": "ai-env-context-firewall",
   "displayName": "AI Env & Context Firewall (.cursorignore / .env Guard)",
   "description": "Free real-time security firewall for Cursor, Windsurf, Claude Code & VS Code: blocks .env secret leaks, hardens .cursorignore/.claudeignore, and catches poisoned .cursorrules prompt injections.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -39,6 +39,9 @@
     "onCommand:aiEnvFirewall.openUpgrade",
     "onCommand:aiEnvFirewall.copyExpenseNote",
     "onView:aiEnvFirewallView",
+    "workspaceContains:**/package.json",
+    "workspaceContains:**/requirements.txt",
+    "workspaceContains:**/pyproject.toml",
     "workspaceContains:**/.env*",
     "workspaceContains:**/.cursorrules",
     "workspaceContains:**/CLAUDE.md",

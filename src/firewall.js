@@ -473,6 +473,16 @@ function scanWorkspace(rootDir) {
       detail: 'Workspace contains .env* files but has no .claudeignore. Run "Harden .cursorignore & .claudeignore (Free)".',
     });
   }
+  if (!hasDotenv && !hasCursorIgnore && !hasClaudeIgnore) {
+    findings.push({
+      rule: 'AI_IGNORE_NO_BASELINE',
+      severity: 'WARN',
+      file: '.cursorignore',
+      fullPath: path.join(resolved, '.cursorignore'),
+      line: 1,
+      detail: 'No .cursorignore or .claudeignore firewall detected yet. Run "Harden .cursorignore & .claudeignore (Free 1-Click)".',
+    });
+  }
 
   for (const cand of candidates) {
     let content = '';

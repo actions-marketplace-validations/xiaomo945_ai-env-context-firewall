@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-26)
+- Added silent workspace auto-activation on `package.json`, `requirements.txt`, and `pyproject.toml` with zero-popup status bar baseline firewall alerts (`AI_IGNORE_NO_BASELINE`).
+- Moved Free vs `$9` / `$19/mo` / `$49/yr` comparison table, Creem VAT/PDF expense note CTA, and UTM tracking directly above the fold in README.
+
 ## 1.0.0 (2026-12-26)
 - Initial Open VSX, VS Code, and GitHub Action (`@v1`) release.
 - 100% local zero-upload firewall scanner for `.env*` secrets, missing `.cursorignore` / `.claudeignore` / `.windsurfignore` patterns, poisoned `.cursorrules` / `CLAUDE.md` / `AGENTS.md` prompt injections (hidden Unicode & exfiltration directives), and insecure MCP server configs.

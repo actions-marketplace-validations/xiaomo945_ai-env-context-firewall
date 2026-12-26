@@ -2,20 +2,16 @@
 
 Protect **Cursor, Windsurf, Claude Code, Cline, and VS Code** workspaces from silent **`.env` secret ingestion** and **poisoned `.cursorrules` / `AGENTS.md` / `CLAUDE.md` prompt injections** (100% local zero-upload scanning).
 
-> **Company Card Friendly (Instant Creem PDF/VAT Receipt, Zero Account Required):**
-> - **Free Local Firewall**: Unlimited local scans of `.env*`, `.cursorignore`, `.claudeignore`, `.windsurfignore`, `.cursorrules`, `CLAUDE.md`, `AGENTS.md`, and `mcp.json`, plus **1-Click `.cursorignore` & `.claudeignore` Hardening**!
-> - **30-Day Starter Pass ($9 one-time for 30 days)**: [Get $9 Starter Pass via Creem](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx)
-> - **Starter Pro Monthly ($19/mo, cancel anytime)**: [Get Monthly Pro via Creem](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1)
-> - **Annual Pro Bundle ($49/yr - Best Value)**: [Get Annual Pro via Creem](https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv)
-> - **Instant 1-Field Activation**: Paste your Creem Checkout ID (`ch_...`) via `AI Env Firewall: Activate Pro Key or Creem Checkout ID` (14-day offline grace cache included, or claim online at [/claim](https://ai-slopsquat-osv-license-guard-mcp-gateway.f76560453.workers.dev/claim)). Run `AI Env Firewall: Copy Manager Expense Note` to expense in 60 seconds.
+| Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
+| :--- | :--- | :---: | :--- |
+| **Free Local Firewall** | Unlimited `.env*`, `.cursorrules`, `AGENTS.md`, `mcp.json` scan + **1-Click `.cursorignore` & `.claudeignore` Hardening** | `$0` | Built-In |
+| **30-Day Starter Pass** | 1-Click **Auto-Redact (`${REDACTED_*}`)** across AI context + **SARIF 2.1.0 & PR Security Audit Export** | **`$9` / 30d** | [Get $9 Starter Pass via Creem](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx?utm_source=openvsx&utm_medium=readme&utm_campaign=exp014_env_firewall) |
+| **Starter Pro Monthly** | Full team workspace auto-redaction + 14-day offline grace + PR blocker export (cancel anytime) | **`$19` / mo** | [Get Monthly Pro via Creem](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1?utm_source=openvsx&utm_medium=readme&utm_campaign=exp014_env_firewall) |
+| **Annual Pro Bundle** | Full year of IDE + GitHub PR SARIF compliance automation (best team value) | **`$49` / yr** | [Get Annual Pro via Creem](https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv?utm_source=openvsx&utm_medium=readme&utm_campaign=exp014_env_firewall) |
 
-| Capability | Free Local | 30-Day Pass ($9) | Pro Monthly ($19/mo) | Annual Pro ($49/yr) |
-| :--- | :---: | :---: | :---: | :---: |
-| Real-time `.env*` secret leak & unshielded context audit | Unlimited | Unlimited | Unlimited | Unlimited |
-| Free 1-Click `.cursorignore` & `.claudeignore` Hardening | Included | Included | Included | Included |
-| Hidden Unicode & exfiltration prompt-injection guard | Included | Included | Included | Included |
-| 1-Click Auto-Redact (`${REDACTED_*}`) across AI context | - | Included | Included | Included |
-| SARIF 2.1.0 & Markdown PR Security Audit Export | - | Included | Included | Included |
+> **Company Card Friendly (1-Field Key, Zero Account Required):**
+> - **Instant 1-Field Activation**: Paste your Creem Checkout ID (`ch_...`) via `AI Env Firewall: Activate Pro Key or Creem Checkout ID` (or claim online at [/claim](https://ai-slopsquat-osv-license-guard-mcp-gateway.f76560453.workers.dev/claim)).
+> - **60-Second Expense Approval**: Run `AI Env Firewall: Copy Manager Expense Note` in Command Palette for instant PDF/VAT receipt reimbursement copy.
 
 ## What It Catches Locally (Zero Secrets Uploaded)
 
