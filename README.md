@@ -1,5 +1,10 @@
 # AI Env & Context Firewall (Open VSX, VS Code & GitHub Action)
 
+- **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.ai-env-context-firewall](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-env-context-firewall)
+- **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/ai-env-context-firewall](https://open-vsx.org/extension/flyinghippo/ai-env-context-firewall)
+- **GitHub Marketplace Action**: [github.com/marketplace/actions/ai-env-context-firewall](https://github.com/marketplace/actions/ai-env-context-firewall)
+- **Free Companion Web Tool**: [tryouraitools.com/tools/vibecheck-rls-claude-audit/](https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=github&utm_medium=readme&utm_campaign=exp014_env_firewall)
+
 Protect **Cursor, Windsurf, Claude Code, Cline, and VS Code** workspaces from silent **`.env` secret ingestion** and **poisoned `.cursorrules` / `AGENTS.md` / `CLAUDE.md` prompt injections** (100% local zero-upload scanning).
 
 | Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
