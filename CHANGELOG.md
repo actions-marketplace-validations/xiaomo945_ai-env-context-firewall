@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2 (2026-12-26)
+- Migrated Creem checkout key-claim endpoint from `*.workers.dev` to branded custom domain `https://slopsquat-api.tryouraitools.com/claim` (`workers_dev` preserved upstream for full backward compatibility).
+
 ## 1.0.1 (2026-12-26)
 - Added silent workspace auto-activation on `package.json`, `requirements.txt`, and `pyproject.toml` with zero-popup status bar baseline firewall alerts (`AI_IGNORE_NO_BASELINE`).
 - Moved Free vs `$9` / `$19/mo` / `$49/yr` comparison table, Creem VAT/PDF expense note CTA, and UTM tracking directly above the fold in README.
