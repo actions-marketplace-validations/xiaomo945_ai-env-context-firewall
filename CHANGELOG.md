@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.4 (2026-12-26)
+- Upgraded StatusBar click into an interactive AI Env & Context Firewall Auto-Fix Webview Panel (`createWebviewPanel`) featuring CSS `blur(4px)` redaction & `.cursorignore` diff preview, live `slopsquat-api.tryouraitools.com` gateway check, `$9` 30d Solo / `$49` 90d Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`), and inline `ch_...` activation; tightened description under 180 chars.
+
 ## 1.0.3 (2026-12-26)
 - Added lazy `onLanguage` (`dotenv`, `properties`, `json`, `jsonc`, `markdown`) + active/opened file auto-scan fallback for standalone `.env`/`.cursorrules`/`mcp.json` opens.
 - Upgraded Status Bar click action to open a 1-click Remediation & Redaction QuickPick (`Harden .cursorignore`, `Preview Redaction`, `$9 Pass`, `Copy Manager Expense Note`) whenever findings exist.

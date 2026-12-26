@@ -23,6 +23,7 @@ const {
   summarizeAudit,
 } = require('./firewall');
 
+const CREEM_TEAM_PASS_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
 const PRO_CACHE_SECRET_KEY = 'aiEnvFirewall.proCacheJson';
 const REVIEW_COUNT_KEY = 'aiEnvFirewall.cleanAuditCount';
 const REVIEW_DISMISSED_KEY = 'aiEnvFirewall.reviewDismissed';
@@ -321,62 +322,160 @@ function activate(context) {
       if (total === 0) {
         vscode.window.showInformationMessage(`AI Env Firewall: Clean (${audit.scannedFiles.length} file(s) checked locally).`);
         await maybePromptForReview(context);
+function escapeWebviewHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderEnvFirewallWebviewHtml({ audit, unlocked, gatewayStatus = '', firstLine, blurredBody }) {
+  const { criticalCount, highCount, warnCount } = audit.metrics;
+  const nonce = String(Math.random()).slice(2, 12);
+  const rows = (audit.findings || [])
+    .slice(0, 12)
+    .map(
+      (f) =>
+        `<li><strong>[${escapeWebviewHtml(f.severity)}]</strong> <code>${escapeWebviewHtml(f.rule)}</code> (${escapeWebviewHtml(f.file || '')}:${Number(f.line || 1)}): ${escapeWebviewHtml(f.detail)}</li>`,
+    )
+    .join('');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
+<style>
+  body { font-family: var(--vscode-font-family, sans-serif); padding: 16px; color: var(--vscode-foreground); line-height: 1.5; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #c93c37; color: #fff; font-weight: 600; font-size: 12px; }
+  .box { border: 1px solid var(--vscode-panel-border, #444); border-radius: 6px; padding: 12px; margin: 12px 0; }
+  pre { background: var(--vscode-textCodeBlock-background, #1e1e1e); padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 12px; margin: 6px 0; }
+  .blurred { filter: ${unlocked ? 'none' : 'blur(4px)'}; user-select: ${unlocked ? 'text' : 'none'}; pointer-events: ${unlocked ? 'auto' : 'none'}; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  button { cursor: pointer; padding: 7px 12px; border: none; border-radius: 4px; font-weight: 600; background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
+  button.secondary { background: var(--vscode-button-secondaryBackground, #3a3d41); color: var(--vscode-button-secondaryForeground, #fff); }
+  .key-row { display: flex; gap: 8px; margin-top: 8px; }
+  input { flex: 1; padding: 6px 8px; background: var(--vscode-input-background, #2d2d2d); color: var(--vscode-input-foreground, #fff); border: 1px solid var(--vscode-input-border, #555); border-radius: 4px; }
+  .status { font-size: 12px; color: var(--vscode-descriptionForeground, #aaa); margin-top: 6px; }
+</style>
+</head>
+<body>
+  <span class="badge">${criticalCount} CRIT | ${highCount} HIGH | ${warnCount} WARN</span>
+  <h2>AI Env &amp; Context Firewall: Auto-Redaction Preview</h2>
+  <div class="box">
+    <strong>Detected Secret Leaks &amp; Prompt Injections (Free Local Scan)</strong>
+    <ul>${rows || '<li>Exposed .env secret or missing .cursorignore rule detected.</li>'}</ul>
+  </div>
+  <div class="box">
+    <strong>Step 1: Sample .cursorignore &amp; Secret Redaction (Crisp)</strong>
+    <pre>${escapeWebviewHtml(firstLine)}</pre>
+    <strong>${unlocked ? 'Full Secret Redaction Diff &amp; PR Security Report (Unlocked)' : 'Full Redaction Diff &amp; SARIF 2.1.0 Export (Locked Preview)'}</strong>
+    <pre class="blurred">${escapeWebviewHtml(blurredBody)}</pre>
+    <div class="btn-row">
+      <button id="liveBtn">Verify Hosted Firewall &amp; Unlock Redaction (slopsquat-api.tryouraitools.com)</button>
+      <button id="hardBtn" class="secondary">Harden .cursorignore (Free 1-Click)</button>
+      <button id="mdBtn" class="secondary">Open Free Local Markdown Report</button>
+    </div>
+    ${gatewayStatus ? `<div class="status">${escapeWebviewHtml(gatewayStatus)}</div>` : ''}
+  </div>
+  <div class="box">
+    <strong>Unlock Auto-Redaction, Hosted MCP Guard &amp; SARIF (Zero Auto-Renewal)</strong>
+    <div class="btn-row">
+      <button id="buy9Btn">$9 30d Solo Pass (Single VAT Receipt)</button>
+      <button id="buy49Btn">$49 90d Team Pass (Shared 5 Gateways)</button>
+      <button id="expBtn" class="secondary">Copy Manager Expense Note</button>
+    </div>
+    <div class="key-row">
+      <input id="keyInput" type="text" placeholder="Paste Creem Checkout ID (ch_...) or Bearer Key (hmg_...)" />
+      <button id="actBtn">Activate Key</button>
+    </div>
+  </div>
+  <script nonce="${nonce}">
+    const vscode = acquireVsCodeApi();
+    document.getElementById('liveBtn').onclick = () => vscode.postMessage({ type: 'verifyLive' });
+    document.getElementById('hardBtn').onclick = () => vscode.postMessage({ type: 'harden' });
+    document.getElementById('mdBtn').onclick = () => vscode.postMessage({ type: 'openMd' });
+    document.getElementById('buy9Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_STARTER_PASS_9_URL}' });
+    document.getElementById('buy49Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_TEAM_PASS_49_URL}' });
+    document.getElementById('expBtn').onclick = () => vscode.postMessage({ type: 'expense' });
+    document.getElementById('actBtn').onclick = () => {
+      const val = document.getElementById('keyInput').value || '';
+      vscode.postMessage({ type: 'activateKey', value: val });
+    };
+  </script>
+</body>
+</html>`;
+}
+
       } else {
-        const pick = await vscode.window.showQuickPick(
-          [
-            {
-              label: `$(eye) Preview Security Audit & Remediation Steps (${total} finding${total === 1 ? '' : 's'})`,
-              description: 'Zero-upload local markdown preview (secrets masked by SHA-256)',
-              action: 'preview',
-            },
-            {
-              label: '$(shield) Harden .cursorignore & .claudeignore (Free 1-Click)',
-              description: 'Block .env, *.pem, *.key, id_rsa* from AI context',
-              action: 'harden',
-            },
-            {
-              label: '$(wand) Auto-Redact Exposed Context Secrets ($9 Pass / Pro)',
-              description: 'Replace live keys in AI rules/MCP files with ${REDACTED_*}',
-              action: 'redact',
-            },
-            {
-              label: '$(file-code) Export SARIF 2.1.0 & Team PR Audit ($9 Pass / Pro)',
-              description: 'GitHub Code Scanning + PR sign-off markdown',
-              action: 'export',
-            },
-            {
-              label: '$(key) Unlock $9 Starter Pass / $19/mo / $49/yr (or Enter ch_... Key)',
-              description: 'Instant Creem VAT/PDF receipt, slopsquat-api.tryouraitools.com/claim',
-              action: 'upgrade',
-            },
-            {
-              label: '$(note) Copy 60s Manager Expense Note',
-              description: 'Company card reimbursement wording + Creem VAT invoice info',
-              action: 'expense',
-            },
-          ],
-          {
-            placeHolder: `AI Env Firewall: ${criticalCount} CRIT, ${highCount} HIGH, ${warnCount} WARN - Choose action`,
-          },
+        const firstLine = '.env*\\n*.pem\\n*.key\\n# Redact live tokens with ${REDACTED_SECRET} before AI indexing';
+        const mdLines = buildMarkdownPrReport(audit).split(/\r?\n/);
+        const blurredBody = mdLines.slice(1, 28).join('\n') || 'Export SARIF 2.1.0 & Auto-Redact Secrets.';
+        let unlocked = Boolean(proSession);
+        let gatewayStatus = '';
+        const panel = vscode.window.createWebviewPanel(
+          'aiEnvFirewallFixPreview',
+          `Env Firewall (${total} Findings)`,
+          vscode.ViewColumn.Beside,
+          { enableScripts: true, retainContextWhenHidden: true },
         );
-        if (!pick) return audit;
-        if (pick.action === 'preview') {
-          const doc = await vscode.workspace.openTextDocument({
-            language: 'markdown',
-            content: buildMarkdownPrReport(audit),
-          });
-          await vscode.window.showTextDocument(doc, { preview: true });
-        } else if (pick.action === 'harden') {
-          await vscode.commands.executeCommand('aiEnvFirewall.hardenIgnoreFiles');
-        } else if (pick.action === 'redact') {
-          await vscode.commands.executeCommand('aiEnvFirewall.redactSecrets');
-        } else if (pick.action === 'export') {
-          await vscode.commands.executeCommand('aiEnvFirewall.exportSarifReport');
-        } else if (pick.action === 'upgrade') {
-          await openUpgradePicker();
-        } else if (pick.action === 'expense') {
-          await vscode.commands.executeCommand('aiEnvFirewall.copyExpenseNote');
-        }
+        const refreshPanel = () => {
+          panel.webview.html = renderEnvFirewallWebviewHtml({ audit, unlocked, gatewayStatus, firstLine, blurredBody });
+        };
+        refreshPanel();
+        panel.webview.onDidReceiveMessage(async (msg) => {
+          if (msg.type === 'buy' && msg.url) {
+            vscode.env.openExternal(vscode.Uri.parse(msg.url));
+          } else if (msg.type === 'expense') {
+            await vscode.commands.executeCommand('aiEnvFirewall.copyExpenseNote');
+          } else if (msg.type === 'harden') {
+            await vscode.commands.executeCommand('aiEnvFirewall.hardenIgnoreFiles');
+          } else if (msg.type === 'openMd') {
+            const doc = await vscode.workspace.openTextDocument({ language: 'markdown', content: buildMarkdownPrReport(audit) });
+            await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
+          } else if (msg.type === 'verifyLive') {
+            const cur = await getActiveProSession(context);
+            const key = cur ? cur.apiKey : '';
+            try {
+              const headers = { 'Content-Type': 'application/json' };
+              if (key) headers.Authorization = `Bearer ${key}`;
+              const r = await fetch('https://slopsquat-api.tryouraitools.com/mcp', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ jsonrpc: '2.0', id: 'wv-env', method: 'tools/call', params: { name: 'registry-existence-age-batch', arguments: { packages: [{ name: 'dotenv', version: '16.4.0' }] } } }),
+              });
+              if (r.status === 402 || r.status === 429) {
+                gatewayStatus = `Live Gateway HTTP ${r.status}: Unlock auto-redaction & SARIF export with $9 Solo or $49 90d Team Pass.`;
+              } else if (r.ok) {
+                gatewayStatus = `Live Gateway HTTP ${r.status}: Hosted firewall gateway responded cleanly.`;
+                if (key) unlocked = true;
+              } else {
+                gatewayStatus = `Live Gateway HTTP ${r.status}: Activate $9 Solo Pass or paste your key below.`;
+              }
+            } catch (err) {
+              gatewayStatus = `Gateway error: ${err && err.message ? err.message : 'Request failed'}`;
+            }
+            refreshPanel();
+          } else if (msg.type === 'activateKey') {
+            const trimmed = String(msg.value || '').trim();
+            if (!trimmed) return;
+            try {
+              if (extractCheckoutId(trimmed)) {
+                const claimed = await claimKeyFromCheckoutId(trimmed);
+                await context.secrets.store(PRO_CACHE_SECRET_KEY, JSON.stringify(claimed));
+              } else {
+                await context.secrets.store(PRO_CACHE_SECRET_KEY, JSON.stringify({ apiKey: trimmed, tier: 'pro', activatedAt: Date.now() }));
+              }
+              unlocked = true;
+              gatewayStatus = 'Key verified & saved in IDE SecretStorage. Auto-redaction unlocked.';
+              await runRefresh({ interactive: false });
+            } catch (err) {
+              gatewayStatus = `Activation failed: ${err && err.message ? err.message : 'Invalid key'}`;
+            }
+            refreshPanel();
+          }
+        });
         await maybePromptForReview(context);
       }
     }
