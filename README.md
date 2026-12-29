@@ -1,5 +1,7 @@
 # AI Env & Context Firewall (Open VSX, VS Code & GitHub Action)
 
+![AI Env & Context Firewall](docs/ai-env-context-firewall-readme-1200x627.png)
+
 - **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.ai-env-context-firewall](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-env-context-firewall)
 - **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/ai-env-context-firewall](https://open-vsx.org/extension/flyinghippo/ai-env-context-firewall)
 - **GitHub Marketplace Action**: [github.com/marketplace/actions/ai-env-context-firewall](https://github.com/marketplace/actions/ai-env-context-firewall)
