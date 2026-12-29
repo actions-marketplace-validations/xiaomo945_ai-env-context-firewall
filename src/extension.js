@@ -446,7 +446,13 @@ function renderEnvFirewallWebviewHtml({ audit, unlocked, gatewayStatus = '', fir
                 body: JSON.stringify({ jsonrpc: '2.0', id: 'wv-env', method: 'tools/call', params: { name: 'registry-existence-age-batch', arguments: { packages: [{ name: 'dotenv', version: '16.4.0' }] } } }),
               });
               if (r.status === 402 || r.status === 429) {
-                gatewayStatus = `Live Gateway HTTP ${r.status}: Unlock auto-redaction & SARIF export with $9 Solo or $49 90d Team Pass.`;
+                const body = await r.json().catch(() => ({}));
+                const d = body?.error?.data || {};
+                const reset = d.resetAt ? ` Reset: ${d.resetAt}.` : '';
+                const note = d.checkout_note || 'One-time payment via Creem (MoR). Auto-emailed EU VAT invoice / Betriebsausgaben-Beleg. Zero auto-renewal.';
+                const preview = d.auto_fix_preview ? `\n${d.auto_fix_preview}` : '';
+                const act = d.activate_hint ? `\nActivate: ${d.activate_hint}` : '';
+                gatewayStatus = `HTTP ${r.status}: Free quota reached ($9 30d Solo / $49 90d Team Pass, zero auto-renew).${reset} ${note}${preview}${act}`;
               } else if (r.ok) {
                 gatewayStatus = `Live Gateway HTTP ${r.status}: Hosted firewall gateway responded cleanly.`;
                 if (key) unlocked = true;
