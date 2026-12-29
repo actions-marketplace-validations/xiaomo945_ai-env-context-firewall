@@ -91,7 +91,7 @@ class FirewallTreeProvider {
     const items = [
       new FirewallItem(
         this.hasPro ? 'Tier: PRO ACTIVE (14-Day Offline Grace)' : 'Tier: FREE LOCAL FIREWALL',
-        this.hasPro ? 'SARIF + Auto-Redaction Active' : 'Unlock $9 Pass / $19/mo / $49/yr',
+        this.hasPro ? 'SARIF + Auto-Redaction Active' : 'Unlock $9 Solo (30d) / $49 Team (90d)',
         { command: this.hasPro ? 'aiEnvFirewall.activateKey' : 'aiEnvFirewall.openUpgrade', title: 'Manage Plan' },
       ),
       new FirewallItem('Scan Workspace Now (Free)', '.env*, .cursorignore, rules, mcp.json', {
@@ -162,12 +162,12 @@ async function openUpgradePicker() {
         url: CREEM_STARTER_PASS_9_URL,
       },
       {
-        label: '$(credit-card) Starter Pro Monthly - $19/mo (Creem)',
+        label: '$(credit-card) 30-Day Solo Pass - $9 one-time (zero auto-renew)',
         description: 'Recurring team license with 14-day offline grace cache & VAT/PDF receipt',
         url: CREEM_PRO_MONTHLY_URL,
       },
       {
-        label: '$(verified) Annual Pro Bundle - $49/yr (Best Value)',
+        label: '$(verified) 90-Day Team Pass - $49 one-time (5 devs, 15,000 calls)',
         description: 'Full year of Pro IDE + PR firewall automation via Creem',
         url: CREEM_PRO_ANNUAL_URL,
       },
@@ -528,7 +528,7 @@ function renderEnvFirewallWebviewHtml({ audit, unlocked, gatewayStatus = '', fir
       const proSession = await getActiveProSession(context);
       if (!proSession) {
         const choice = await vscode.window.showInformationMessage(
-          '1-Click Workspace Auto-Redaction requires a $9 Starter Pass (30d), $19/mo Pro, or $49/yr Annual Key (instant Creem PDF/VAT receipt).',
+          '1-Click Workspace Auto-Redaction requires a $9 30d Solo Pass or $49 90d Team Pass (zero auto-renew, shared across 5 gateways) (instant Creem PDF/VAT receipt).',
           'Unlock ($9 / $19 / $49)',
           'Activate Key (ch_...)',
           'Copy Expense Note',
@@ -569,7 +569,7 @@ function renderEnvFirewallWebviewHtml({ audit, unlocked, gatewayStatus = '', fir
       const proSession = await getActiveProSession(context);
       if (!proSession) {
         const choice = await vscode.window.showInformationMessage(
-          'Team SARIF 2.1.0 & PR Audit Export requires a $9 Starter Pass (30d), $19/mo Pro, or $49/yr Annual Key.',
+          'Team SARIF 2.1.0 & PR Audit Export requires a $9 30d Solo Pass or $49 90d Team Pass (zero auto-renew, shared across 5 gateways).',
           'Unlock ($9 / $19 / $49)',
           'Activate Key (ch_...)',
           'Copy Expense Note',

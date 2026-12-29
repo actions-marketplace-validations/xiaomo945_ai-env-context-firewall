@@ -55,8 +55,8 @@ function buildCiSummary(audit, { sarifPath = '' } = {}) {
     '',
     '### Team IDE Firewall & One-Click Redaction (Creem Direct - Company Card Friendly)',
     `- **30-Day Starter Pass ($9 one-time for 30 days)**: [Get $9 Starter Pass via Creem](${CREEM_STARTER_PASS_9_URL})`,
-    `- **Starter Pro ($19/mo, cancel anytime)**: [Subscribe via Creem](${CREEM_PRO_MONTHLY_URL})`,
-    `- **Annual Pro Bundle ($49/yr)**: [Get Annual Pro via Creem](${CREEM_PRO_ANNUAL_URL})`,
+    `- **30-Day Solo Pass ($9 one-time, zero auto-renew)**: [Get $9 Solo Pass](${CREEM_PRO_MONTHLY_URL})`,
+    `- **90-Day Team Pass ($49 one-time, 5 devs, 15,000 calls, zero auto-renew)**: [Get $49 Team Pass](${CREEM_PRO_ANNUAL_URL})`,
     `- **Instant Activation**: [Claim Key from Creem Checkout ID](${KEY_CLAIM_URL})`,
     '',
   );

@@ -2,7 +2,7 @@
   "name": "ai-env-context-firewall",
   "displayName": "AI Env & Context Firewall (.cursorignore / .env Guard)",
   "description": "Free real-time security firewall blocking .env secret leaks, hardening .cursorignore/.claudeignore, and catching poisoned .cursorrules prompt injections.",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -100,7 +100,7 @@
       },
       {
         "command": "aiEnvFirewall.openUpgrade",
-        "title": "AI Env Firewall: Unlock $9 Starter Pass, $19/mo or $49/yr"
+        "title": "AI Env Firewall: Unlock $9 30d Solo or $49 90d Team Pass (Zero Auto-Renew)"
       },
       {
         "command": "aiEnvFirewall.copyExpenseNote",
