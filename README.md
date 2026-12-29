@@ -1,5 +1,7 @@
 # AI Env & Context Firewall (Open VSX, VS Code & GitHub Action)
 
+![AI Env & Context Firewall](media/banner.png)
+
 - **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.ai-env-context-firewall](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ai-env-context-firewall)
 - **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/ai-env-context-firewall](https://open-vsx.org/extension/flyinghippo/ai-env-context-firewall)
 - **GitHub Marketplace Action**: [github.com/marketplace/actions/ai-env-context-firewall](https://github.com/marketplace/actions/ai-env-context-firewall)
@@ -10,8 +12,7 @@ Protect **Cursor, Windsurf, Claude Code, Cline, and VS Code** workspaces from si
 | Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
 | :--- | :--- | :---: | :--- |
 | **Free Local Firewall** | Unlimited `.env*`, `.cursorrules`, `AGENTS.md`, `mcp.json` scan + **1-Click `.cursorignore` & `.claudeignore` Hardening** | `$0` | Built-In |
-| **30-Day Starter Pass** | 1-Click **Auto-Redact (`${REDACTED_*}`)** across AI context + **SARIF 2.1.0 & PR Security Audit Export** | **`$9` / 30d** | [Get $9 Starter Pass via Creem](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx?utm_source=openvsx&utm_medium=readme&utm_campaign=exp014_env_firewall) |
-| **30-Day Solo Pass** | Full workspace auto-redaction + 14-day offline grace + SARIF/PR export (zero auto-renew) | **`$9` / 30d** | [Get $9 Solo Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx) |
+| **30-Day Solo Pass** | 1-Click **Auto-Redact (`${REDACTED_*}`)** across AI context + 14-day offline grace + **SARIF 2.1.0 & PR Security Audit Export** (zero auto-renew) | **`$9` / 30d** | [Get $9 Solo Pass via Creem](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx?utm_source=openvsx&utm_medium=readme&utm_campaign=exp014_env_firewall) |
 | **90-Day Team Pass** | Up to 5 devs, 15,000 live calls shared across 5 gateways + CI SARIF (zero auto-renew) | **`$49` / 90d** | [Get $49 Team Pass](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce) |
 
 > **Company Card Friendly (1-Field Key, Zero Account Required):**

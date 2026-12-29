@@ -135,6 +135,7 @@ const filesToInclude = [
   'src/firewall.js',
   'src/extension.js',
   'media/icon.png',
+  'media/banner.png',
   'media/sidebar-icon.svg',
 ];
 
